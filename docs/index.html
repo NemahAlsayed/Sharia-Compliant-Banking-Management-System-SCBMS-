@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SCBMS Data Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <header class="hero wrap">
+      <p class="kicker">Sharia-Compliant Banking Management System</p>
+      <h1>SCBMS Database Snapshot</h1>
+      <p class="subtitle">
+        Lightweight read-only dashboard built from SQL seed data for GitHub Pages.
+      </p>
+      <div class="hero-actions">
+        <span class="pill">Static</span>
+        <span class="pill">No backend required</span>
+        <span class="pill">GitHub Pages ready</span>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="stats-grid" id="stats"></section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Customers</h2>
+          <input id="customerSearch" type="search" placeholder="Search by name or email" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Risk</th>
+                <th>Zakat Eligible</th>
+                <th>Est. Zakat Due</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel two-col">
+        <div>
+          <div class="panel-head">
+            <h2>Top Account Balances</h2>
+          </div>
+          <div id="balanceBars" class="bars"></div>
+        </div>
+        <div>
+          <div class="panel-head">
+            <h2>Transaction Mix</h2>
+          </div>
+          <div id="txMix" class="mix"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Accounts</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Account #</th>
+                <th>Customer ID</th>
+                <th>Type</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="accountsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap footer">
+      <p>
+        Data source: schema and seed files in this repository. This interface is intentionally simplified for demonstration.
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

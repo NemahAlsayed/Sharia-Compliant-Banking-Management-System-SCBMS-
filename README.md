@@ -430,3 +430,30 @@ This demonstrates the full workflow of an Islamic banking backend in a single ex
 
 Contributions, issues, and feature requests are welcome.
 Feel free to fork the project and submit a pull request.
+
+🌐 Simplified Database Interface (GitHub Pages)
+
+A lightweight, read-only web interface is available in the `/docs` folder.
+It visualizes seed snapshot data from the SCBMS schema and is designed for quick demo access without running PostgreSQL.
+
+Files:
+
+- `/docs/index.html`
+- `/docs/styles.css`
+- `/docs/app.js`
+- `/docs/data/scbms_snapshot.json`
+
+Publish on GitHub Pages:
+
+1. Commit and push the `docs` folder to the `main` branch.
+2. Open your repository on GitHub.
+3. Go to **Settings** → **Pages**.
+4. Under **Build and deployment**, select:
+    - **Source**: Deploy from a branch
+    - **Branch**: `main`
+    - **Folder**: `/docs`
+5. Save and wait for deployment.
+
+Your site URL will be:
+
+`https://<your-github-username>.github.io/Sharia-Compliant-Banking-Management-System-SCBMS-/`

@@ -1,0 +1,107 @@
+{
+  "customers": [
+    {
+      "customer_id": 1,
+      "full_name": "Ahmed Yilmaz",
+      "email": "ahmed@example.com",
+      "customer_type": "individual",
+      "risk_profile": "balanced",
+      "zakat_eligible": true
+    },
+    {
+      "customer_id": 2,
+      "full_name": "Fatma Demir",
+      "email": "fatma@example.com",
+      "customer_type": "individual",
+      "risk_profile": "conservative",
+      "zakat_eligible": true
+    },
+    {
+      "customer_id": 3,
+      "full_name": "Al Noor Trading Ltd.",
+      "email": "info@alnoor.com",
+      "customer_type": "corporate",
+      "risk_profile": "aggressive",
+      "zakat_eligible": false
+    },
+    {
+      "customer_id": 4,
+      "full_name": "Omar Khalid",
+      "email": "omar.khalid@example.com",
+      "customer_type": "individual",
+      "risk_profile": "balanced",
+      "zakat_eligible": true
+    },
+    {
+      "customer_id": 5,
+      "full_name": "Sara Al-Hassan",
+      "email": "sara.hassan@example.com",
+      "customer_type": "individual",
+      "risk_profile": "aggressive",
+      "zakat_eligible": true
+    },
+    {
+      "customer_id": 6,
+      "full_name": "Golden Crescent Foods",
+      "email": "contact@goldencrescent.com",
+      "customer_type": "corporate",
+      "risk_profile": "conservative",
+      "zakat_eligible": false
+    },
+    {
+      "customer_id": 7,
+      "full_name": "Mehmet Kaya",
+      "email": "mehmet.kaya@example.com",
+      "customer_type": "individual",
+      "risk_profile": "balanced",
+      "zakat_eligible": true
+    }
+  ],
+  "accounts": [
+    { "account_id": 1, "customer_id": 1, "account_type": "wadiah", "account_number": "WAD-1001", "balance": 5000 },
+    { "account_id": 2, "customer_id": 1, "account_type": "mudaraba_savings", "account_number": "MUD-1001", "balance": 12000 },
+    { "account_id": 3, "customer_id": 2, "account_type": "wadiah", "account_number": "WAD-2001", "balance": 3000 },
+    { "account_id": 4, "customer_id": 3, "account_type": "investment", "account_number": "INV-3001", "balance": 50000 },
+    { "account_id": 5, "customer_id": 4, "account_type": "wadiah", "account_number": "WAD-4001", "balance": 8500 },
+    { "account_id": 6, "customer_id": 4, "account_type": "mudaraba_savings", "account_number": "MUD-4001", "balance": 22000 },
+    { "account_id": 7, "customer_id": 5, "account_type": "wadiah", "account_number": "WAD-5001", "balance": 12000 },
+    { "account_id": 8, "customer_id": 6, "account_type": "investment", "account_number": "INV-6001", "balance": 150000 },
+    { "account_id": 9, "customer_id": 7, "account_type": "wadiah", "account_number": "WAD-7001", "balance": 4500 },
+    { "account_id": 10, "customer_id": 7, "account_type": "mudaraba_savings", "account_number": "MUD-7001", "balance": 9000 }
+  ],
+  "murabaha_contracts": [
+    { "contract_id": 1, "customer_id": 1, "asset_name": "Laptop (Dell XPS 15)", "cost_price": 20000, "selling_price": 23000, "profit_margin": 3000 },
+    { "contract_id": 2, "customer_id": 2, "asset_name": "Toyota Corolla 2020", "cost_price": 350000, "selling_price": 380000, "profit_margin": 30000 },
+    { "contract_id": 3, "customer_id": 4, "asset_name": "MacBook Pro 16", "cost_price": 60000, "selling_price": 66000, "profit_margin": 6000 },
+    { "contract_id": 4, "customer_id": 5, "asset_name": "Hyundai i20 2021", "cost_price": 280000, "selling_price": 305000, "profit_margin": 25000 },
+    { "contract_id": 5, "customer_id": 7, "asset_name": "Restaurant Kitchen Equipment", "cost_price": 95000, "selling_price": 110000, "profit_margin": 15000 }
+  ],
+  "mudaraba_investments": [
+    { "investment_id": 1, "customer_id": 1, "capital_contributed": 10000, "rabb_al_mal_share": 70, "mudarib_share": 30 },
+    { "investment_id": 2, "customer_id": 3, "capital_contributed": 50000, "rabb_al_mal_share": 60, "mudarib_share": 40 },
+    { "investment_id": 3, "customer_id": 4, "capital_contributed": 15000, "rabb_al_mal_share": 65, "mudarib_share": 35 },
+    { "investment_id": 4, "customer_id": 6, "capital_contributed": 200000, "rabb_al_mal_share": 70, "mudarib_share": 30 },
+    { "investment_id": 5, "customer_id": 7, "capital_contributed": 5000, "rabb_al_mal_share": 60, "mudarib_share": 40 }
+  ],
+  "ijara_contracts": [
+    { "ijara_id": 1, "customer_id": 2, "asset_name": "Office Printer Lease", "rental_amount": 1500 },
+    { "ijara_id": 2, "customer_id": 3, "asset_name": "Delivery Van Lease", "rental_amount": 8000 },
+    { "ijara_id": 3, "customer_id": 4, "asset_name": "Office Desk and Chair Set", "rental_amount": 900 },
+    { "ijara_id": 4, "customer_id": 5, "asset_name": "Delivery Scooter Lease", "rental_amount": 2500 },
+    { "ijara_id": 5, "customer_id": 6, "asset_name": "Warehouse Storage Unit", "rental_amount": 12000 }
+  ],
+  "transactions": [
+    { "transaction_id": 1, "account_id": 1, "transaction_type": "deposit", "amount": 2000 },
+    { "transaction_id": 2, "account_id": 2, "transaction_type": "profit_distribution", "amount": 500 },
+    { "transaction_id": 3, "account_id": 3, "transaction_type": "withdrawal", "amount": 1000 },
+    { "transaction_id": 4, "account_id": 4, "transaction_type": "murabaha_payment", "amount": 5000 },
+    { "transaction_id": 5, "account_id": 4, "transaction_type": "deposit", "amount": 3000 },
+    { "transaction_id": 6, "account_id": 5, "transaction_type": "withdrawal", "amount": 1500 },
+    { "transaction_id": 7, "account_id": 6, "transaction_type": "profit_distribution", "amount": 2500 },
+    { "transaction_id": 8, "account_id": 7, "transaction_type": "murabaha_payment", "amount": 5500 },
+    { "transaction_id": 9, "account_id": 8, "transaction_type": "ijara_rental", "amount": 900 },
+    { "transaction_id": 10, "account_id": 9, "transaction_type": "deposit", "amount": 10000 },
+    { "transaction_id": 11, "account_id": 10, "transaction_type": "withdrawal", "amount": 2000 },
+    { "transaction_id": 12, "account_id": 10, "transaction_type": "profit_distribution", "amount": 750 }
+  ]
+}
