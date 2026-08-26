@@ -331,6 +331,83 @@ h2 {
   max-width: 46ch;
 }
 
+/* ---------- glossary ---------- */
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.glossary-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+  background: rgba(1, 71, 96, 0.3);
+}
+
+.glossary-card strong {
+  display: block;
+  color: var(--lime);
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.glossary-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+/* ---------- engine explanations ---------- */
+
+.engine-explain {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+  margin: 0 0 1.1rem;
+}
+
+.explain-block {
+  border-left: 3px solid var(--lime);
+  border-radius: 0 12px 12px 0;
+  padding: 0.6rem 0.9rem;
+  background: rgba(161, 206, 63, 0.06);
+}
+
+.explain-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lime);
+  margin-bottom: 0.3rem;
+}
+
+.explain-block p {
+  margin: 0;
+  color: var(--pale);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.explain-block code {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  color: var(--lime);
+  background: rgba(1, 48, 38, 0.6);
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+}
+
+@media (min-width: 780px) {
+  .engine-explain {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 input[type="search"],
 input[type="number"],
 select {

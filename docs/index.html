@@ -57,6 +57,50 @@
         </div>
       </header>
 
+      <section class="panel glossary" id="glossary">
+        <div class="panel-head">
+          <div>
+            <span class="tag">Glossary</span>
+            <h2>Islamic Finance Terms, in Plain English</h2>
+          </div>
+          <p class="engine-desc">A quick reference for the concepts each engine below is built on.</p>
+        </div>
+        <div class="glossary-grid">
+          <div class="glossary-card">
+            <strong>Shariah</strong>
+            <p>Islamic law. It requires financial dealings to be free of interest, excessive uncertainty, and speculation.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Riba (interest)</strong>
+            <p>Charging or paying interest on money itself. Prohibited — profit must come from a real trade, lease, or shared business risk instead.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Murabaha</strong>
+            <p>A cost-plus sale: the bank buys an asset and resells it to the customer at cost plus a disclosed profit margin, paid in installments.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Mudaraba</strong>
+            <p>A profit-sharing partnership between a capital provider (Rabb al-Mal) and a manager (Mudarib), split by an agreed ratio.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Ijara</strong>
+            <p>A lease: the bank owns an asset and rents it to the customer for fixed payments, instead of lending money against interest.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Wadiah</strong>
+            <p>A safekeeping deposit account. The bank holds and may use the funds but guarantees the customer's balance in full.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Zakat</strong>
+            <p>An obligatory 2.5% annual charitable levy on qualifying idle wealth — one of the five pillars of Islam.</p>
+          </div>
+          <div class="glossary-card">
+            <strong>Rabb al-Mal / Mudarib</strong>
+            <p>In a Mudaraba deal: the Rabb al-Mal supplies capital, the Mudarib supplies expertise and management; losses fall on the capital provider.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="stats-grid" id="stats"></section>
 
       <section class="panel" id="customers">
@@ -134,6 +178,16 @@
           </div>
           <p class="engine-desc">Cost-plus sale contracts split into equal monthly installments.</p>
         </div>
+        <div class="engine-explain">
+          <div class="explain-block">
+            <span class="explain-label">What is it?</span>
+            <p>The bank buys an asset the customer wants, then resells it at a transparent cost-plus-profit price paid back over time — no interest, just an agreed markup disclosed up front.</p>
+          </div>
+          <div class="explain-block">
+            <span class="explain-label">How the SQL revolutionizes it</span>
+            <p><code>generate_murabaha_payment_plan()</code> replaces manual amortization spreadsheets: it derives the fixed installment with one <code>ROUND()</code> call, then a <code>WHILE</code> loop inserts every future installment row automatically — guaranteeing the schedule always reconciles to zero and can never drift between branches or staff.</p>
+          </div>
+        </div>
         <div class="engine-grid">
           <div class="engine-controls">
             <label for="murabahaSelect">Contract</label>
@@ -169,11 +223,21 @@
           </div>
           <p class="engine-desc">Splits investment profit between Rabb al-Mal and Mudarib per agreed ratio.</p>
         </div>
+        <div class="engine-explain">
+          <div class="explain-block">
+            <span class="explain-label">What is it?</span>
+            <p>A partnership where one side funds the venture (Rabb al-Mal) and the other manages it (Mudarib). Profit is shared by a ratio agreed before the deal starts; capital losses are borne by the funder, never guaranteed as fixed interest.</p>
+          </div>
+          <div class="explain-block">
+            <span class="explain-label">How the SQL revolutionizes it</span>
+            <p><code>calculate_mudaraba_profit()</code> turns a manual, dispute-prone profit split into one deterministic call: it reads the agreed percentages straight from <code>MudarabaInvestments</code> and posts both shares as auditable ledger transactions in the same procedure — no argument over "who got what" after the fact.</p>
+          </div>
+        </div>
         <div class="engine-grid">
           <div class="engine-controls">
             <label for="mudarabaSelect">Investment</label>
             <select id="mudarabaSelect"></select>
-            <label for="mudarabaProfit">Total profit to distribute (SAR)</label>
+            <label for="mudarabaProfit">Total profit to distribute (USD)</label>
             <input id="mudarabaProfit" type="number" min="0" value="10000" />
             <div class="engine-output" id="mudarabaOutput"></div>
           </div>
@@ -195,6 +259,16 @@
             <h2>Ijara Lease Schedule Engine</h2>
           </div>
           <p class="engine-desc">Generates a monthly rental schedule for a leased asset.</p>
+        </div>
+        <div class="engine-explain">
+          <div class="explain-block">
+            <span class="explain-label">What is it?</span>
+            <p>The bank owns an asset (a vehicle, equipment, property) and leases it to the customer for fixed rent. Ownership can transfer at the end of the term, but the rent is payment for use of a real asset — never interest on a loan.</p>
+          </div>
+          <div class="explain-block">
+            <span class="explain-label">How the SQL revolutionizes it</span>
+            <p><code>generate_ijara_schedule()</code> derives the lease term directly from <code>AGE()</code> on the lease start/end dates and mechanically inserts one row per month — a 3-month printer lease and a 5-year warehouse lease are produced by the exact same guaranteed logic instead of a spreadsheet rebuilt by hand each time.</p>
+          </div>
         </div>
         <div class="engine-grid">
           <div class="engine-controls">
@@ -230,6 +304,16 @@
             <h2>Zakat Calculation Engine</h2>
           </div>
           <p class="engine-desc">2.5% of zakatable wadiah &amp; mudaraba-savings balances, per customer.</p>
+        </div>
+        <div class="engine-explain">
+          <div class="explain-block">
+            <span class="explain-label">What is it?</span>
+            <p>Zakat is an obligatory annual charitable levy of 2.5% on qualifying idle wealth — here, a customer's wadiah and mudaraba-savings balances. It is one of the five pillars of Islam, not a bank fee.</p>
+          </div>
+          <div class="explain-block">
+            <span class="explain-label">How the SQL revolutionizes it</span>
+            <p><code>calculate_zakat()</code> encodes the 2.5% rule directly in SQL (<code>ROUND(balance * 0.025, 2)</code>) and persists every result in <code>ZakatCalculations</code>, replacing once-a-year manual estimates with a rule that runs identically for every customer, every year, backed by a full audit trail in <code>ZakatSummaryView</code>.</p>
+          </div>
         </div>
         <div class="engine-grid">
           <div class="engine-controls">
@@ -268,6 +352,16 @@
             <h2>Shariah Compliance Audit</h2>
           </div>
           <p class="engine-desc">Every transaction insert/update is checked against Shariah rules automatically.</p>
+        </div>
+        <div class="engine-explain">
+          <div class="explain-block">
+            <span class="explain-label">What is it?</span>
+            <p>Islamic finance bans interest (Riba) and other non-compliant dealings. A real system must actively prevent and log violations rather than trust staff to remember the rules.</p>
+          </div>
+          <div class="explain-block">
+            <span class="explain-label">How the SQL revolutionizes it</span>
+            <p><code>shariah_audit_function()</code> is a database trigger firing on every <code>INSERT</code>/<code>UPDATE</code> to <code>Transactions</code> — no application code can bypass it. It flags negative amounts, disallowed transaction types, and Murabaha overpayments in real time, turning Shariah compliance from a manual review into an enforced, database-level guarantee.</p>
+          </div>
         </div>
         <div class="engine-grid">
           <div class="engine-controls">
