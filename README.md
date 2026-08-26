@@ -431,10 +431,29 @@ This demonstrates the full workflow of an Islamic banking backend in a single ex
 Contributions, issues, and feature requests are welcome.
 Feel free to fork the project and submit a pull request.
 
-🌐 Simplified Database Interface (GitHub Pages)
+🌐 Interactive Database Interface (GitHub Pages)
 
-A lightweight, read-only web interface is available in the `/docs` folder.
-It visualizes seed snapshot data from the SCBMS schema and is designed for quick demo access without running PostgreSQL.
+A dark-themed, read-only web dashboard is available in the `/docs` folder. It visualizes seed
+snapshot data from the SCBMS schema and pairs each Islamic-finance operation with the exact
+SQL procedure, view, or trigger that powers it — no PostgreSQL connection required.
+
+Sections:
+
+- **Overview** — portfolio stats (customers, accounts, balances, active contracts)
+- **Customers / Accounts & Flows** — searchable tables, top balances, transaction mix
+- **Murabaha Engine** — pick a contract and installment term to generate a live payment
+  plan, shown next to `Procedures/murabaha_payment_plan.sql`
+- **Mudaraba Engine** — simulate profit distribution between Rabb al-Mal and Mudarib,
+  shown next to `Procedures/calculate_mudarbah_profit.sql`
+- **Ijara Engine** — generate a monthly rental schedule, shown next to
+  `Procedures/generate_ijara_schedule.sql`
+- **Zakat Engine** — computes 2.5% zakat on wadiah/mudaraba-savings balances per customer,
+  shown next to `Procedures/calculate_zakat.sql` and `Views/zakat_summary_view.sql`
+- **Shariah Audit** — runs a client-side mirror of `Triggers/shariah_audit_trigger.sql` against
+  a sample transaction to flag Shariah violations (negative amounts, prohibited types)
+
+The UI uses a custom dark palette (`#013026`, `#014760`, `#107e57`, `#a1ce3f`, `#cbe58e`) with a
+sticky sidebar nav, glassmorphic panels, and syntax-highlighted SQL code blocks.
 
 Files:
 
